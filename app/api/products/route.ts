@@ -1,13 +1,9 @@
 import { NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb";
+import { fetchProducts } from "../../services/server/products";
 
 export async function GET() {
   try {
-    const client = await clientPromise;
-    const db = client.db("myshop");
-    const products = await db.collection("products").find({}).toArray();
-    console.log("Products fetched:", products);
-
+    const products = await fetchProducts();
     return NextResponse.json(products);
   } catch (err) {
     console.error("Failed to fetch products:", err);
